@@ -7,6 +7,8 @@
 <meta name="description" content="Alle Links von VIA Neustrelitz: Website, WhatsApp und Spenden.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#151416">
+<!-- Sonst hält das iPhone einen Teil der IBAN für eine Telefonnummer und verlinkt ihn. -->
+<meta name="format-detection" content="telephone=no">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAAAAACPAi4CAAAAOGVYSWZNTQAqAAAACAABh2kABAAAAAEAAAAaAAAAAAACoAIABAAAAAEAAABAoAMABAAAAAEAAABAAAAAAGWZYIoAAAT7SURBVFgJrVddT1xFGH7PYZddXLZQsdAvoFQwlXQjxg+ytVSwWInaCy+Mpol6ZaoJIekP8CvemJoYTTDqnTUxJrXGC6zW0qaFUqG7ESjGpKgoakvTioXWUuh+HZ+ZOXPOzNmzCzUO2Zl3nnmfZ553zuwBiIo3wyi+TgXXvQtWASFvnkjzR301/FL9MCHsI5GfnI+o5vMkvOneuUr2deEheKb5dCC6CY2hTXzJ+SZUjhoXoesmFJISFqdrCi7LjZalqwoOzQlWQlcUJE+OK6S7CubKGf6Z9s63bkDeB8H8L3xb4f8pgRsQN9T2Yk80TNxh1Sxb5nPeNW3GdPgaPypr60aM3/1TdT+GxBzHiBrvJFocytkzDEIfIqzRHgvtOT4h8zTiy1X0GMPaRYJBfZikm+2ZIBG5Z3DiCjR3CfnaGMb+v4nvZu9jrd0GMPCoyHB6CIiqjIvDALeX8/R4FHGfkySCttvZ+LiKguo6oMNYqruHr7Nt5gbVVMRP8nnrRlm5WFYEji9Cbydgq2w7+pEZYU3kkbWqg0cVO2zAHkz3xf7LOLBOxmrGcdNXdoYcHqwVkTBio4ZSgpE7ArSlDg7bS4iWjkumPT6BMYvPjkqtBqUEOoL1KDvqTnzGfkbnNivEzuWzeaINrS6KSBWYYJxdZFWz6/NNTjsCim2BgfcnscKsuE0RMJb6gbfdRg/cgVxWj9q6UNZ0cghQZ1itQREg+hrLDTFeweSEyibLZM9/KMsO5i52y5ymCYzMoKZHqB2r/Tf1ChpbAB6j5GWiki6HjcBU8oz5QSDtjaiW3yo1r7OMaOE0zZ4B2GW6NRiaA/7sYy+Eif5MqGzE7OQmfoczjPeyayKbIgZo4CpRTTeCk1cVZ7ib6+MAT+DBnEwTle2UbKxoDozz2NisxLL3GratBshOcPIcOvVBagLiOSDjyil0atuNycwYvrmpAUTxte4heAT6U5w2fFGvoOJhwCNzDDyKTxX7stnNIzD5A8e9FbSyN9wxvpSYxaDUoAsYmW9Z1iKrVm2MkBpkiHEpib4j6tSgC+ArwLImpliPhuvLushTGH79iU2EkfqHRIw+QJZW7uir5WQMyC/S1H6kTFPkU7w2vk+LxC9r2FnaAhZ7nWgCwpqE7JkGeiZeAcfaygLuQLFgGfiBJzGyEDHW+a72wJQVh+yY5JSMUCZslZaHM6FsOG3UXC+NBsOZ8mAqECnPBgzLDJkAqCJoZpiKaPycbQVr1dHEKxe6e2IX9ic+Ovze803zH3avuXZo943wF61/7EtPNb81/UFP9cKbPatPCQYzpj1Gc8vemvD6wd5MbXBDtP1AcvzdS29UnP94T/TGO2P1EQo1jL49+9rwS2n24pGNC/ASgZjnKmOpTDyezdykuX17t+ZSmUzqvtcPZNc9HUqnycpaAHIvDo27BnQHRvBQo1U2fDZb2ZGtfuaTZ6kkTKEfk+uCfx0MhlpaMAuEqeHlZJPcHiM/A3mOZuTzhTNLzZv7Ftp6z0a39U4Fl5Kl1w/Wj25q+W327jWJ7EgwldhUUWdMMAvSt1CTv60dbZaCjzArUQnwvwdsor2mJ0pCsdE24BCdoBhJWZMFuDw3UtIKhpKv1ngrCg5fFdDiglvzBZevk1bqQeHrAt6n5m9Dpeczljeh870OsGdxCQ/dP72wRB7dX6AQ6kMvlOpTiS/b/5Q1dNl///8Fn7dYZxDf8nUAAAAASUVORK5CYII=">
 <style>
 :root {
@@ -39,7 +41,7 @@ h1 { margin: 0; font-size: clamp(30px, 10vw, 50px); line-height: 1.02; font-weig
 /* Die drei Links */
 main { flex: 1; }
 .links { list-style: none; margin: 0; padding: 46px 0 0; display: grid; gap: 14px; }
-.links a, .links summary {
+.links > li > a, .links summary {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   min-height: 84px; padding: 13px clamp(26px, 8vw, 32px); border-radius: 100px;
   background: var(--schwarz); color: var(--weiss); text-decoration: none; cursor: pointer;
@@ -47,15 +49,15 @@ main { flex: 1; }
 }
 .links summary { list-style: none; }
 .links summary::-webkit-details-marker { display: none; }
-.links a::after, .links summary::after {
+.links > li > a::after, .links summary::after {
   content: ">"; content: ">" / ""; flex: none; font-size: 30px; font-weight: 700; line-height: 1;
   transform: scaleX(1.25); transition: transform .15s;
 }
 .links details[open] summary::after { transform: rotate(90deg) scaleX(1.25); }
 .links b { display: block; font-size: 27px; line-height: 1.1; }
 .links small { display: block; margin-top: 3px; font-size: clamp(16px, 4.7vw, 18px); line-height: 1.25; color: #d0cfd2; }
-.links a:active, .links summary:active { background: #3a383c; }
-@media (hover: hover) { .links a:hover, .links summary:hover { background: #3a383c; } }
+.links > li > a:active, .links summary:active { background: #3a383c; }
+@media (hover: hover) { .links > li > a:hover, .links summary:hover { background: #3a383c; } }
 :focus-visible { outline: 3px solid var(--schwarz); outline-offset: 4px; }
 
 /* Spendenkonto */
@@ -68,6 +70,8 @@ main { flex: 1; }
 .konto dt { font-size: 17px; color: var(--leise); }
 .konto dd { display: contents; }
 .konto dd span { grid-area: 2 / 1 / 3 / 3; font-size: clamp(18px, 5.6vw, 22px); font-weight: 700; line-height: 1.25; }
+/* Verlinkt ein Handy die IBAN trotzdem, bleibt sie normaler Text. */
+.konto a { color: inherit; text-decoration: none; pointer-events: none; }
 .konto button {
   grid-area: 1 / 2; font: 700 18px/1 var(--schrift); color: var(--schwarz); background: var(--hell);
   border: 0; border-radius: 100px; min-height: 48px; min-width: 122px; padding: 0 22px; cursor: pointer;
